@@ -1,0 +1,2 @@
+This directory holds runtime environment state files (*.json).
+Gitignored — do not commit files here.

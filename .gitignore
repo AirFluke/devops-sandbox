@@ -1,6 +1,10 @@
 # Runtime state — never commit
-envs/
-logs/
+# Runtime state — never commit
+envs/*
+!envs/.gitkeep
+logs/*
+!logs/.gitkeep
+.env
 .env
 
 # Python
