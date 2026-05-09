@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN mkdir -p envs logs
+
+COPY monitor/health_poller.py ./monitor/health_poller.py
+
+CMD ["python", "monitor/health_poller.py"]

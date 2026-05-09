@@ -1,0 +1,18 @@
+# Runtime state — never commit
+envs/
+logs/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Docker
+*.tar
+
+# OS
+.DS_Store
+Thumbs.db

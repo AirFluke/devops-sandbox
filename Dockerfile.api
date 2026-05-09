@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system deps (docker CLI + bash)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    curl \
+    docker.io \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python deps
+COPY requirements.api.txt .
+RUN pip install --no-cache-dir -r requirements.api.txt
+
+# Copy app
+COPY platform/api.py ./platform/api.py
+COPY platform/create_env.sh ./platform/create_env.sh
+COPY platform/destroy_env.sh ./platform/destroy_env.sh
+COPY platform/simulate_outage.sh ./platform/simulate_outage.sh
+RUN chmod +x ./platform/*.sh
+
+# Runtime dirs
+RUN mkdir -p envs logs nginx/conf.d
+
+EXPOSE 5000
+CMD ["python", "platform/api.py"]
